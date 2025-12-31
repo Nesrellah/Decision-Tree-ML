@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Drug Classification</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Drug Classification Prediction</h2>
+    
+        <form action="/predict" method="post">
+    
+            <label>Age</label>
+            <input type="number" name="age" required>
+    
+            <label>Sex</label>
+            <select name="sex">
+                <option value="M">Male</option>
+                <option value="F">Female</option>
+            </select>
+    
+            <label>Blood Pressure</label>
+            <select name="bp">
+                <option value="LOW">LOW</option>
+                <option value="NORMAL">NORMAL</option>
+                <option value="HIGH">HIGH</option>
+            </select>
+    
+            <label>Cholesterol</label>
+            <select name="cholesterol">
+                <option value="NORMAL">NORMAL</option>
+                <option value="HIGH">HIGH</option>
+            </select>
+    
+            <label>Na to K Ratio</label>
+            <input type="number" step="0.01" name="na_to_k" required>
+    
+            <button type="submit">Predict</button>
+        </form>
+    
+        {% if prediction %}
+            <div class="result">{{ prediction }}</div>
+        {% endif %}
+    </div>
+    
+    </body>
+    
+</html>
