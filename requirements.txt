@@ -1,9 +1,5 @@
-pandas
-numpy
-scikit-learn
-matplotlib
-seaborn
-joblib
 flask
-flask-cors
+pandas
+joblib
+scikit-learn==1.6.1
 gunicorn
